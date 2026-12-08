@@ -82,6 +82,49 @@ The classification logic also identifies:
 - **Mixed:** Two or more distinct issues, including issues belonging to the same category.
 - **Needs Review:** Complaints that are vague, incomplete, ambiguous, or contradictory and cannot be confidently classified.
 
+**Basic LLM Implementation and Testing**
+
+After configuring the basic LLM, test submissions were made through the customer complaint form to evaluate the classification functionality.
+
+### Test Case 1: Single Complaint Category
+
+**Customer submission:**
+
+"I was debited twice yesterday."
+
+**Expected output:**
+
+Billing
+
+**Actual output:**
+
+Billing
+
+**Result:** Successful.
+
+<img width="1315" height="530" alt="Screenshot 2026-10-30 201109" src="https://github.com/user-attachments/assets/ffa52286-fa50-4214-a73f-19dd328f16bb" />
+
+### Test Case 2: Multiple Complaint Categories
+
+**Customer submission:**
+
+"I was debited twice yesterday for a transaction, and I also want to know how much it costs to purchase your premium package."
+
+**Expected output:**
+
+Billing, Sales
+
+**Actual output:**
+
+Billing, Sales
+
+**Result:** Successful.
+
+<img width="1318" height="530" alt="Screenshot 2026-10-30 201230" src="https://github.com/user-attachments/assets/dc3a18ea-1d6b-4ccb-9977-8a15f8805415" />
+
+The second test confirmed that the AI model could identify multiple complaint categories from a single customer submission.
+
+
 ### 4. Structured Output
 
 A Structured Output Parser ensures that the AI returns information in the expected format.

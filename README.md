@@ -1,5 +1,3 @@
-# Fully-Automated-AI-Powered-Customer-Complaint-Management-and-Resolution-System
-
 # AI-Powered Customer Complaint Automation Projects
 
 A collection of two customer support automation projects built with **n8n and Google Gemini AI**. These projects demonstrate how AI and workflow automation can help businesses classify customer complaints, route them to the appropriate departments, manage response approvals, and track complaints through resolution.
@@ -18,6 +16,8 @@ The projects were developed around practical business scenarios, with each workf
 # 1. AI-Powered Customer Complaints Classifier
 
 ## Overview
+
+<img width="1366" height="543" alt="Workflow Snapshot" src="https://github.com/user-attachments/assets/7ab1178c-8f02-4db8-a681-62244505df9d" />
 
 Customer complaints can contain different types of issues, making manual classification and departmental assignment time-consuming.
 
@@ -41,28 +41,9 @@ The business needs a system that can:
 
 ## Workflow Architecture
 
-```mermaid
-flowchart TD
-    A[Customer Complaint Form] --> B[Edit Fields]
-    B --> C[Basic LLM Chain]
-    C --> D[Google Gemini AI]
-    D --> E[Structured Output Parser]
-    E --> F{Review Required?}
 
-    F -->|Yes| G[Administrator Review Email]
-    F -->|No| H[Split Out Categories]
+<img width="2144" height="1564" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/1d272a23-f99f-4243-a20d-745cebd3e74c" />
 
-    H --> I[Switch Node]
-    I --> J[Billing Department]
-    I --> K[Sales Department]
-    I --> L[Technical Department]
-    I --> M[Others / General Support]
-
-    J --> N[Department Email Notification]
-    K --> O[Department Email Notification]
-    L --> P[Department Email Notification]
-    M --> Q[Department Email Notification]
-```
 
 ## How the Workflow Works
 
@@ -198,6 +179,9 @@ The complete end-to-end delivery results for every departmental notification wer
 
 ## Overview
 
+<img width="1366" height="575" alt="Snapshot" src="https://github.com/user-attachments/assets/083cf037-068d-4f34-bd79-3a9c18809581" />
+
+
 Building on the complaint classification concept, this project takes customer complaint automation further by managing the process from initial submission to final resolution.
 
 The system receives customer complaints, generates unique complaint references, stores complaint records, separates multiple issues, and routes each issue to the appropriate department.
@@ -231,69 +215,12 @@ The solution consists of two connected workflow processes:
 
 ### A. Complaint Intake and Response Handling
 
-```mermaid
-flowchart TD
-    A[Customer Complaint Form] --> B[Generate Complaint Reference]
-    B --> C[Store Main Complaint]
-    C --> D[Send Acknowledgement Email]
-    D --> E[AI Complaint Analysis]
-    E --> F{Human Review Required?}
+<img width="1016" height="2284" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/06d47872-5c72-42a5-a4e3-291d7cf65a2b" />
 
-    F -->|Yes| G[Human Review Notification]
-    F -->|No| H[Split Individual Issues]
-
-    H --> I[Generate Issue References]
-    I --> J[Store Individual Issues]
-    J --> K[Switch: Department Routing]
-
-    K --> L[Billing]
-    K --> M[Technical]
-    K --> N[Sales]
-    K --> O[Others / General Support]
-
-    L --> P[AI Draft Response]
-    P --> Q[Staff Approval]
-    Q --> R{Approved?}
-    R -->|Yes| S[Send Customer Response]
-    R -->|No| T[Manual Follow-Up]
-
-    M --> U[Notify Technical Team]
-    U --> V[AI Response]
-    V --> W[Wait]
-    W --> X[Send Customer Response]
-
-    N --> Y[Notify Sales Team]
-    Y --> Z[AI Response]
-    Z --> AA[Wait]
-    AA --> AB[Send Customer Response]
-
-    O --> AC[AI Draft Response]
-    AC --> AD[Staff Approval]
-    AD --> AE{Approved?}
-    AE -->|Yes| AF[Send Customer Response]
-    AE -->|No| AG[Manual Follow-Up]
-```
 
 ### B. Resolution Logging and Closure
 
-```mermaid
-flowchart TD
-    A[Resolution Log Form] --> B[Edit Fields]
-    B --> C{Issues_Id Empty?}
-
-    C -->|Yes| D[Update Customer Complaint Table]
-    C -->|No| E[Update Customer Issues Table]
-
-    E --> F[Get Remaining Unresolved Issues]
-    F --> G{Any Unresolved Issues?}
-
-    G -->|Yes| H[Wait for Remaining Issues]
-    G -->|No| I[Update Parent Complaint as Resolved]
-
-    D --> J[Merge Resolution Paths]
-    I --> J
-    J --> K[Send Final Closure Email]
-```
+<img width="1392" height="1816" alt="mermaid-diagram (2)" src="https://github.com/user-attachments/assets/b0db16b8-d7ad-4b28-84d4-7a2cbd46e50c" />
 
 ## How the Workflow Works
 
@@ -518,8 +445,6 @@ Some of the major lessons include:
 5. **Maintain data relationships.** Individual issues must remain linked to their original complaint and customer.
 6. **Track the full process.** A complaint containing multiple issues should not be considered resolved until all associated issues are completed.
 7. **Avoid unnecessary complexity.** Build what the business needs rather than adding features simply to make a workflow appear more advanced.
-
-```
 
 The folders above provide an organisational structure for adding the actual workflow exports, screenshots, and supporting documentation.
 
